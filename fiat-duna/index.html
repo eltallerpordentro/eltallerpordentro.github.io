@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiat Duna · Próximamente · El Taller por Dentro</title>
+<meta name="description" content="Guía de taller del Fiat Duna en 3D: próximamente. Mirá cómo vamos con el modelo.">
+<meta property="og:title" content="Fiat Duna · Próximamente · El Taller por Dentro">
+<meta property="og:image" content="https://eltallerpordentro.github.io/img/duna_1.jpg">
+<link rel="icon" href="../favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Barlow,Arial,sans-serif;background:#0c0f13;color:#fff;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:18px 18px 40px}
+.vol{display:inline-block;color:#aab3bd;text-decoration:none;font-size:15px;margin-bottom:14px}
+.est{display:inline-block;font:700 15px "Barlow Condensed",Arial;letter-spacing:.8px;padding:4px 11px;border-radius:7px;color:#ffd23a;border:1px solid #ffd23a}
+h1{font:800 42px/1 "Barlow Condensed",Arial;margin:10px 0 6px}
+.sub{color:#aab3bd;font-size:16px;margin-bottom:16px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 18px;scroll-padding-left:18px}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 min(88%,620px);scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#161b21}
+.gal figcaption{font-size:14px;color:#8a939d;margin-top:6px}
+.pts{display:flex;justify-content:center;gap:8px;margin:10px 0 22px}
+.pts b{width:8px;height:8px;border-radius:50%;background:#39414a;transition:.2s;cursor:pointer}
+.pts b.on{background:#ff8a2b;width:22px;border-radius:4px}
+.box{background:#161b21;border:1px solid #262d35;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.box h2{font:800 24px/1.1 "Barlow Condensed",Arial;margin-bottom:8px}
+.box p{color:#d5dbe1;font-size:16px}
+.dat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dat div{background:#0c0f13;border-radius:10px;padding:10px 12px}
+.dat small{display:block;color:#ff8a2b;font:700 14px "Barlow Condensed",Arial;letter-spacing:.4px}
+.dat b{font-weight:600;font-size:15px}
+.fte{font-size:12.5px;color:#7f8994;margin-top:10px}
+.vamos{border-color:#5a4d00;background:linear-gradient(#1d1a08,#161b21)}
+.barra{height:10px;border-radius:5px;background:#262d35;overflow:hidden;margin:12px 0 6px}
+.barra i{display:block;height:100%;width:100%;opacity:.85;background:repeating-linear-gradient(45deg,#ffd23a 0 12px,#8a7300 12px 24px);animation:mov 1.6s linear infinite;background-size:34px 34px}
+@keyframes mov{to{background-position:34px 0}}
+.barra+small{color:#ffd23a;font:700 15px "Barlow Condensed",Arial;letter-spacing:.5px}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px 12px;font:700 19px "Barlow Condensed",Arial;margin-top:12px}
+.btn.y{background:#ffd23a;color:#0c0f13}.btn.g{border:1px solid #39414a;color:#fff}.btn.o{background:#d94a00;color:#fff}
+.nota{font-size:12.5px;color:#7f8994;margin-top:20px}
+@media(max-width:420px){h1{font-size:36px}.dat{grid-template-columns:1fr}}
+</style>
+<!--GOATCOUNTER-->
+</head>
+<body>
+<div class="wrap">
+<a class="vol" href="../">‹ Volver al inicio</a><br>
+<span class="est">PRÓXIMAMENTE</span>
+<h1>Fiat Duna</h1>
+<p class="sub">Guía de taller en 3D · todavía en preparación</p>
+
+<div class="gal" id="gal">
+<figure><img src="../img/duna_1.jpg" alt="El Duna de frente" loading="lazy"><figcaption>El Duna de frente</figcaption></figure>
+<figure><img src="../img/duna_2.jpg" alt="De atrás" loading="lazy"><figcaption>De atrás</figcaption></figure>
+<figure><img src="../img/duna_3.jpg" alt="El vano del motor, con el capó abierto" loading="lazy"><figcaption>El vano del motor, con el capó abierto</figcaption></figure>
+<figure><img src="../img/duna_4.jpg" alt="Por dentro, con la carrocería transparente" loading="lazy"><figcaption>Por dentro, con la carrocería transparente</figcaption></figure>
+</div>
+<div class="pts" id="pts"></div>
+
+<div class="box">
+<h2>El auto</h2>
+<p>El Duna es el sedán que Sevel fabricó en Argentina entre 1987 y 2000. Lleva el motor adelante y cruzado, con tracción delantera.</p>
+<div class="dat"><div><small>Motores</small><b>Nafteros y diésel, del 1.3 al 1.7</b></div><div><small>El 1.3 naftero</small><b>De la misma familia que el del 147</b></div><div><small>Largo</small><b>4,04 m</b></div><div><small>Baúl</small><b>503 litros</b></div></div>
+<p class="fte">Datos de pruebas y fichas técnicas de la época (Parabrisas, 1989; Autoclub, 1987).</p>
+</div>
+
+<div class="box vamos">
+<h2>Cómo vamos</h2>
+<p>Su modelo 3D ya está en marcha: lo venimos armando con las medidas de fábrica y con fotos y videos que nos manda un seguidor que tiene uno. Lleva mucho trabajo y todavía falta bastante para tener la guía lista.</p>
+<div class="barra"><i></i></div><small>EN PROCESO</small>
+<a class="btn y" href="https://cafecito.app/eltallerpordentro">☕ Con tu cafecito nos ayudás a terminarlo más rápido</a>
+</div>
+
+<div class="box">
+<h2>¿Tenés un Duna?</h2>
+<p>Si tenés fotos, videos o una duda, escribinos: nos sirve para que la guía salga mejor.</p>
+<a class="btn g" href="https://ig.me/m/eltallerpordentro">Escribinos por Instagram</a>
+</div>
+
+<a class="btn o" href="../guia147/">Mientras tanto, mirá la guía gratis del Fiat 147 ›</a>
+<p class="nota">Sitio independiente, sin relación con la marca del vehículo. Las imágenes son de nuestro modelo 3D, todavía sin terminar.</p>
+</div>
+<script>
+const gal = document.getElementById("gal"), fs = [...gal.children], pts = document.getElementById("pts");
+fs.forEach((f, i) => { const b = document.createElement("b"); b.onclick = () => gal.scrollTo({ left: f.offsetLeft - gal.offsetLeft - 18, behavior: "smooth" }); pts.appendChild(b); });
+function marcar() { let m = 0, d = 1e9; fs.forEach((f, i) => { const e = Math.abs(f.offsetLeft - gal.offsetLeft - 18 - gal.scrollLeft); if (e < d) { d = e; m = i; } }); [...pts.children].forEach((b, j) => b.classList.toggle("on", j === m)); }
+gal.addEventListener("scroll", () => requestAnimationFrame(marcar)); marcar();
+</script>
+</body>
+</html>
