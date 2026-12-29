@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Taller por Dentro · Guías gratis de mecánica, explicadas en 3D</title>
+<meta name="description" content="Guías gratis de taller y videos en 3D para entender y arreglar tu vehículo. Guía verificada del Fiat 147; próximamente Mercedes-Benz 1114 y Fiat Duna.">
+<meta property="og:title" content="El Taller por Dentro">
+<meta property="og:description" content="Guías gratis de taller y videos en 3D. Guía verificada del Fiat 147.">
+<meta property="og:image" content="https://eltallerpordentro.github.io/guia147/img/tapa.jpg">
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Barlow,Arial,sans-serif;background:#0c0f13;color:#fff;line-height:1.45}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 40px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+header img{width:60px;height:60px;border-radius:50%;background:#fff}
+header h1{font:800 30px/1 "Barlow Condensed",Arial}
+header p{color:#aab3bd;font-size:15px;margin-top:4px}
+
+/* Lupa */
+.bus{position:relative;margin-bottom:26px}
+.bus label{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:0 16px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.bus svg{flex:0 0 22px;color:#4a525c}
+.bus input{flex:1;border:0;outline:0;font:500 17px Barlow,Arial;color:#1b1f24;padding:15px 0;background:transparent;min-width:0}
+.bus input::placeholder{color:#8a939d}
+#res{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;color:#1b1f24;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden;z-index:20;display:none;max-height:min(70vh,520px);overflow-y:auto}
+#res a{display:block;text-decoration:none;padding:12px 16px;border-bottom:1px solid #e6e9ec}
+#res a:hover,#res a.sel{background:#fff4ec}
+#res b{display:block;font:700 17px/1.2 "Barlow Condensed",Arial}
+#res span{display:block;font-size:14px;color:#5a636d;margin-top:2px}
+#res i{float:right;font:700 12px "Barlow Condensed",Arial;letter-spacing:.4px;color:#fff;background:#4a525c;border-radius:5px;padding:2px 7px;margin:1px 0 0 10px;font-style:normal}
+#res i.Falla{background:#c0392b}#res i.Trabajo{background:#d94a00}#res i.Valor{background:#2d6cdf}#res i.Próximamente{background:#7a6a00}#res i.Vehículo,#res i.Mapa{background:#1f8a4c}#res i.Herramienta{background:#6b4fbb}
+#res .nada{padding:16px;font-size:15px;color:#4a525c}
+#res .nada a{display:inline;padding:0;border:0;color:#d94a00;font-weight:600}
+
+/* No sé qué buscar */
+.bus{margin-bottom:12px}
+.nose{display:block;margin:0 0 24px;background:none;border:1px dashed #5a636d;color:#dfe4e9;border-radius:12px;padding:11px 14px;width:100%;font:600 16px Barlow,Arial;cursor:pointer;text-align:center}
+.nose:hover{border-color:#ff8a2b;color:#fff}
+.ay{background:#161b21;border:1px solid #2c343d;border-radius:16px;padding:14px 16px 16px;margin:-12px 0 24px}
+.ayh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ayh span{color:#ff8a2b;font:700 14px "Barlow Condensed",Arial;letter-spacing:.6px;text-transform:uppercase}
+.ayh button{background:none;border:0;color:#8a939d;font-size:18px;cursor:pointer;padding:4px 6px}
+.ay h3{font:800 25px/1.1 "Barlow Condensed",Arial;margin-bottom:12px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ops button{text-align:left;background:#0c0f13;border:1px solid #2c343d;color:#fff;border-radius:11px;padding:12px 13px;font:600 16px/1.25 Barlow,Arial;cursor:pointer}
+.ops button:hover{border-color:#ff8a2b;background:#1d1510}
+.fin{background:#fff;color:#1b1f24;border-radius:12px;padding:14px 15px}
+.fin small{display:inline-block;background:#c0392b;color:#fff;font:700 12px "Barlow Condensed",Arial;letter-spacing:.5px;padding:2px 8px;border-radius:5px}
+.fin h4{font:800 22px/1.1 "Barlow Condensed",Arial;margin:7px 0 6px}
+.fin p{font-size:15px;color:#3b434c}
+.fin p b{color:#1b1f24}
+.fin .ir{display:block;text-align:center;text-decoration:none;background:#d94a00;color:#fff;border-radius:10px;padding:12px;margin-top:12px;font:700 18px "Barlow Condensed",Arial}
+.atras{display:flex;gap:16px;margin-top:12px}
+.atras button{background:none;border:0;color:#aab3bd;font:600 15px Barlow,Arial;cursor:pointer;padding:2px 0;text-decoration:underline}
+.ay .avi{font-size:12.5px;color:#7f8994;margin-top:10px}
+@media(max-width:420px){.ops{grid-template-columns:1fr}}
+
+/* Tarjetas para deslizar */
+.tit{display:flex;align-items:end;justify-content:space-between;margin-bottom:10px}
+.tit h2{font:800 24px/1 "Barlow Condensed",Arial}
+.fl{display:flex;gap:8px}
+.fl button{width:40px;height:40px;border-radius:50%;border:1px solid #39414a;background:#161b21;color:#fff;font-size:20px;cursor:pointer}
+.fl button:disabled{opacity:.35;cursor:default}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;margin:0 -18px;padding-left:18px;padding-right:18px;scroll-padding-left:18px}
+.car::-webkit-scrollbar{display:none}
+.v{flex:0 0 min(82%,520px);scroll-snap-align:start;display:block;text-decoration:none;color:#1b1f24;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.v .pic{height:210px;background:#0c0f13 center/cover;position:relative}
+.v .est{position:absolute;left:12px;top:12px;font:700 14px "Barlow Condensed",Arial;letter-spacing:.6px;padding:4px 10px;border-radius:7px;color:#fff;background:#1f8a4c}
+.v .est.pr{background:#0c0f13;color:#ffd23a;border:1px solid #ffd23a}
+.v .tx{padding:14px 16px 16px}
+.v h3{font:800 26px/1.05 "Barlow Condensed",Arial;margin-bottom:6px}
+.v p{font-size:15px;color:#4a525c}
+.v .go{display:inline-block;margin-top:10px;color:#d94a00;font:700 17px "Barlow Condensed",Arial}
+.pts{display:flex;justify-content:center;gap:8px;margin:12px 0 22px}
+.pts b{width:8px;height:8px;border-radius:50%;background:#39414a;transition:.2s}
+.pts b.on{background:#ff8a2b;width:22px;border-radius:4px}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:10px;padding:13px 10px;font:700 18px "Barlow Condensed",Arial}
+.btn.o{background:#d94a00;color:#fff}.btn.y{background:#ffd23a;color:#0c0f13}
+.card{display:block;text-decoration:none;color:#1b1f24;background:#fff;border-radius:14px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.card .tx{padding:14px 16px 16px}
+.card small{display:inline-block;background:#d94a00;color:#fff;font:700 13px "Barlow Condensed",Arial;letter-spacing:.5px;padding:3px 8px;border-radius:6px}
+.card h2{font:800 26px/1.05 "Barlow Condensed",Arial;margin:8px 0 6px}
+.card p{font-size:15px;color:#4a525c}
+.card .go{display:inline-block;margin-top:10px;color:#d94a00;font:700 17px "Barlow Condensed",Arial}
+.redes{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.redes a{color:#fff;text-decoration:none;border:1px solid #39414a;border-radius:20px;padding:7px 13px;font-size:14px}
+.nota{font-size:12.5px;color:#7f8994}
+@media(max-width:420px){.row{grid-template-columns:1fr}.v .pic{height:180px}.fl{display:none}}
+</style>
+<!--GOATCOUNTER-->
+</head>
+<body>
+<div class="wrap">
+<header><img src="logo.png" alt="El Taller por Dentro"><div><h1>El Taller por Dentro</h1><p>Mecánica explicada en 3D, sin vueltas. Datos verificados.</p></div></header>
+
+<div class="bus">
+  <label><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+  <input id="q" type="search" autocomplete="off" placeholder="Buscá un vehículo o una falla…" aria-label="Buscar"></label>
+  <div id="res" role="listbox"></div>
+</div>
+<button class="nose" id="nose" type="button">🤔 No sé qué buscar: ayudame</button>
+<div class="ay" id="ay" hidden>
+  <div class="ayh"><span id="ayp">Paso 1</span><button type="button" id="ayx" aria-label="Cerrar">✕</button></div>
+  <div id="ayc"></div>
+</div>
+
+<div class="tit"><h2>Elegí tu vehículo</h2><div class="fl"><button id="ant" aria-label="Anterior">‹</button><button id="sig" aria-label="Siguiente">›</button></div></div>
+<div class="car" id="car">
+  <a class="v" href="guia147/">
+    <div class="pic" style="background-image:url(guia147/img/tapa.jpg)"><span class="est">GUÍA GRATIS</span></div>
+    <div class="tx"><h3>Fiat 147</h3>
+    <p>Buscador de fallas, valores del manual (platinos, termostato, fusibles, líquidos) y 16 trabajos paso a paso. Se lee acá mismo, sin descargar nada.</p>
+    <span class="go">Abrir la guía ›</span></div>
+  </a>
+  <a class="v" href="mercedes-1114/">
+    <div class="pic" style="background-image:url(img/mb1114_1.jpg)"><span class="est pr">PRÓXIMAMENTE</span></div>
+    <div class="tx"><h3>Mercedes-Benz 1114</h3>
+    <p>El camión con el motor OM 352. Ya estamos armando su modelo 3D, pieza por pieza.</p>
+    <span class="go">Ver cómo vamos ›</span></div>
+  </a>
+  <a class="v" href="fiat-duna/">
+    <div class="pic" style="background-image:url(img/duna_1.jpg)"><span class="est pr">PRÓXIMAMENTE</span></div>
+    <div class="tx"><h3>Fiat Duna</h3>
+    <p>El sedán de Sevel. Su modelo 3D también está en marcha.</p>
+    <span class="go">Ver cómo vamos ›</span></div>
+  </a>
+</div>
+<div class="pts" id="pts"></div>
+
+<div class="row">
+  <a class="btn o" href="guia147/Guia-Fiat-147-El-Taller-por-Dentro.pdf" download>⬇ Descargar la guía del 147 en PDF</a>
+  <a class="btn y" href="https://cafecito.app/eltallerpordentro">☕ Invitanos un cafecito</a>
+</div>
+
+<a class="card" href="herramientas/">
+  <div class="tx"><small>HERRAMIENTAS</small><h2>Qué herramientas necesitás</h2>
+  <p>Lo que pide cada trabajo de la guía, cómo se usa (el multímetro, paso a paso) y dónde conseguirlo.</p>
+  <span class="go">Ver las herramientas ›</span></div>
+</a>
+
+<a class="card" href="repuestos/">
+  <div class="tx"><small>MAPA</small><h2>Repuestos y herramientas cerca tuyo</h2>
+  <p>Casas de repuestos para el 147 y casas de herramientas, ordenadas por cercanía, con WhatsApp y cómo llegar.</p>
+  <span class="go">Ver el mapa ›</span></div>
+</a>
+
+<div class="redes">
+  <a href="https://www.instagram.com/eltallerpordentro/">Instagram</a>
+  <a href="https://www.tiktok.com/@eltallerpordentro">TikTok</a>
+  <a href="https://www.youtube.com/@eltallerpordentro">YouTube</a>
+  <a href="https://www.facebook.com/profile.php?id=61596433433769">Facebook</a>
+</div>
+<p class="nota">Sitio independiente, sin relación con Fiat ni con Mercedes-Benz. Los espacios marcados como publicidad son pagos y no cambian los datos técnicos.</p>
+</div>
+
+<script src="buscador.js"></script>
+<script>
+// Tarjetas: flechas y puntitos
+const car = document.getElementById("car"), tarjetas = [...car.children], pts = document.getElementById("pts");
+tarjetas.forEach((t, i) => { const b = document.createElement("b"); pts.appendChild(b); });
+function actual() { const x = car.scrollLeft; let m = 0, d = 1e9; tarjetas.forEach((t, i) => { const e = Math.abs(t.offsetLeft - car.offsetLeft - 18 - x); if (e < d) { d = e; m = i; } }); return m; }
+function marcar() { const i = actual(); [...pts.children].forEach((b, j) => b.classList.toggle("on", j === i)); ant.disabled = i === 0; sig.disabled = i === tarjetas.length - 1; }
+function ir(i) { const t = tarjetas[Math.max(0, Math.min(tarjetas.length - 1, i))]; car.scrollTo({ left: t.offsetLeft - car.offsetLeft - 18, behavior: "smooth" }); }
+const ant = document.getElementById("ant"), sig = document.getElementById("sig");
+ant.onclick = () => ir(actual() - 1); sig.onclick = () => ir(actual() + 1);
+[...pts.children].forEach((b, i) => b.onclick = () => ir(i));
+car.addEventListener("scroll", () => requestAnimationFrame(marcar)); marcar();
+
+// Lupa: busca en vehículos, fallas, trabajos y valores (sin importar tildes ni mayúsculas)
+const sin = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const D = (window.BUSCADOR || []).map((e) => ({ ...e, a: sin(e.t), b: sin(e.d + " " + e.x) }));
+const ORDEN = { "Vehículo": 0, "Próximamente": 1, "Falla": 2, "Trabajo": 3, "Herramienta": 4, "Mapa": 5, "Guía 147": 6, "Valor": 7 };
+const q = document.getElementById("q"), res = document.getElementById("res");
+const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let sel = -1;
+// Palabras que no ayudan a buscar ("mi auto no arranca cuando..." → "no arranca")
+const VACIAS = new Set("mi mis el la los las un una unos unas de del que cuando auto coche carro fiat 147 me lo le les con y o a en al es esta estan anda tengo tiene hace muy mucho mucha poco pero porque por para como cual cuál ya".split(" "));
+// Palabras que si no aparecen no descartan ("dónde compro un gato" → gato)
+const SUAVES = new Set("donde comprar compro consigo conseguir venden vende necesito sirve usar uso como precio".split(" "));
+// Tolerancia: "calentando" encuentra "calienta", "tirones" encuentra "tironea"
+const raiz = (w) => w.length > 5 ? w.slice(0, w.length - 2) : w;
+function buscar() {
+  const todas = sin(q.value).split(/[^a-z0-9ñ.,]+/).filter((w) => w.length > 1);
+  const p0 = todas.filter((w) => !VACIAS.has(w));
+  const p = p0.some((w) => !SUAVES.has(w)) ? p0.filter((w) => !SUAVES.has(w)) : p0;   // "dónde compro un gato" → busca "gato"
+  sel = -1;
+  if (!p.length) { res.style.display = "none"; return; }
+  const falta = p.length >= 3 ? 1 : 0;   // con frases largas, perdona una palabra
+  const r = D.map((e) => {
+    let s = 0, no = 0, justas = 0;
+    for (const w of p) { const z = raiz(w); if (e.a.includes(w)) { s += 4; justas++; } else if (e.b.includes(w)) { s += 2; justas++; } else if (e.a.includes(z) || e.b.includes(z)) s += 1; else if (!SUAVES.has(w)) no++; }
+    if (no > falta || s === 0) return null;
+    for (let i = 0; i < todas.length - 1; i++) if (todas[i] === "no" && (e.a.includes("no " + todas[i + 1]) || e.b.includes("no " + todas[i + 1]))) s += 3;
+    if (e.k === "Falla" && justas) s += 1.5;
+    if (e.k === "Falla" && e.a.startsWith("no ") && !todas.includes("no")) s -= 4;   // "sube mucho" no es "no levanta"
+    return { e, s };
+  }).filter(Boolean).sort((x, y) => y.s - x.s || ORDEN[x.e.k] - ORDEN[y.e.k]).slice(0, 8);
+  res.innerHTML = r.length ? r.map(({ e }) => `<a href="${e.u}"><i class="${e.k}">${esc(e.k.toUpperCase())}</i><b>${esc(e.t)}</b><span>${esc(e.d)}</span></a>`).join("")
+    : `<div class="nada">Todavía no tenemos eso. <a href="https://ig.me/m/eltallerpordentro">Escribinos</a> y lo sumamos a la lista.</div>`;
+  res.style.display = "block";
+}
+q.addEventListener("input", buscar);
+q.addEventListener("focus", buscar);
+q.addEventListener("keydown", (ev) => {
+  const as = [...res.querySelectorAll("a[href]")].filter((a) => a.parentNode === res);
+  if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); sel = (sel + (ev.key === "ArrowDown" ? 1 : -1) + as.length) % as.length; as.forEach((a, i) => a.classList.toggle("sel", i === sel)); }
+  if (ev.key === "Enter" && as.length) location.href = as[Math.max(sel, 0)].getAttribute("href");
+  if (ev.key === "Escape") { res.style.display = "none"; q.blur(); }
+});
+document.addEventListener("click", (ev) => { if (!ev.target.closest(".bus")) res.style.display = "none"; });
+
+// "No sé qué buscar": preguntas paso a paso que terminan en una falla de la guía
+const nose = document.getElementById("nose"), ay = document.getElementById("ay"), ayc = document.getElementById("ayc"), ayp = document.getElementById("ayp");
+const porTitulo = (t) => (window.BUSCADOR || []).find((e) => e.t === t);
+let camino = [];
+function nodo() { let n = window.AYUDA; for (const i of camino) n = n.o[i]; return n; }
+function pintar() {
+  const n = nodo();
+  ayp.textContent = n.f ? "Por dónde empezar" : `Paso ${camino.length + 1}`;
+  let h = "";
+  if (n.f) {
+    const e = porTitulo(n.f) || { t: n.f, d: "", u: "guia147/#p6", k: "Guía 147" };
+    const det = e.k === "Falla" ? `<p><b>Qué revisar, en este orden:</b> ${esc(e.d)}</p>` : `<p>${esc(n.f === "Buscador de fallas" ? "Mirá la lista completa de síntomas de la guía: está ordenada de lo más barato y fácil a lo más complicado." : "Antes de cambiar nada, revisá los fusibles: la guía tiene la tabla con qué hace cada uno.")}</p>`;
+    h = `<div class="fin"><small>${e.k === "Falla" ? "FALLA" : "GUÍA DEL 147"}</small><h4>${esc(e.t)}</h4>${det}<a class="ir" href="${e.u}">Verlo en la guía ›</a></div>`
+      + `<p class="avi">Si no se parece a lo que le pasa, o no te animás, <a href="https://ig.me/m/eltallerpordentro" style="color:#ff8a2b">escribinos</a>. Y si el trabajo es de frenos, dirección o nafta, mejor con un mecánico.</p>`;
+  } else {
+    h = `<h3>${esc(n.q)}</h3><div class="ops">` + n.o.map((o, i) => `<button type="button" data-i="${i}">${esc(o.l)}</button>`).join("") + `</div>`;
+  }
+  if (camino.length) h += `<div class="atras"><button type="button" id="ayb">‹ Atrás</button><button type="button" id="ay0">Empezar de nuevo</button></div>`;
+  ayc.innerHTML = h;
+  ayc.querySelectorAll(".ops button").forEach((b) => b.onclick = () => { camino.push(+b.dataset.i); pintar(); });
+  const b = document.getElementById("ayb"); if (b) b.onclick = () => { camino.pop(); pintar(); };
+  const c = document.getElementById("ay0"); if (c) c.onclick = () => { camino = []; pintar(); };
+}
+nose.onclick = () => { camino = []; ay.hidden = false; nose.hidden = true; pintar(); ay.scrollIntoView({ behavior: "smooth", block: "start" }); };
+document.getElementById("ayx").onclick = () => { ay.hidden = true; nose.hidden = false; };
+</script>
+</body>
+</html>
