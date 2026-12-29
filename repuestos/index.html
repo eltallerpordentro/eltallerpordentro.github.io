@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repuestos y herramientas cerca tuyo · El Taller por Dentro</title>
+<meta name="description" content="Casas de repuestos para el Fiat 147 y casas de herramientas, ordenadas por cercanía, con WhatsApp y cómo llegar.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1f24;--or:#d94a00;--bl:#2563c9;--sub:#59626c;--line:#d5d9de;--bg:#eef0f2}*{box-sizing:border-box;margin:0}body{font:400 17px/1.4 Barlow,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,select{font:inherit;color:inherit}h1,h2,h3{font-family:"Barlow Condensed",Arial,sans-serif;line-height:1.05}
+.demo{background:#ffe9a8;padding:9px 16px;text-align:center;font-size:15px;font-weight:600}
+header{background:#0c0f13;color:#fff;padding:22px 0 26px}header small{color:#ff8a2b;font-weight:700;font-size:14px;letter-spacing:.4px}header h1{font-size:40px;font-weight:800;margin:6px 0 6px}header p{color:#c9ced4;max-width:52ch}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}main.wrap{padding-top:22px;padding-bottom:40px}h2{font-size:25px;font-weight:800;margin:0 0 12px}section{margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;min-height:46px;font-weight:600;cursor:pointer}.chips button:hover{border-color:var(--ink)}.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tipos button i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+#rubros{margin-top:10px}
+.loc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.loc button{background:var(--or);color:#fff;border:0;border-radius:8px;padding:13px 18px;font-weight:700;cursor:pointer}.loc button:hover{background:#b83e00}.loc select{height:50px;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:0 12px;min-width:210px}.note{color:var(--sub);font-size:15px;margin-top:9px}
+:focus-visible{outline:3px solid #ff8a2b;outline-offset:2px}
+/* Pregunta de ubicación al entrar */
+.ask{position:fixed;inset:0;z-index:50;background:rgba(12,15,19,.62);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.ask[hidden]{display:none}
+.ask div{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:22px 20px 18px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+@media(min-width:700px){.ask{align-items:center}}
+.ask h2{font-size:28px;margin-bottom:8px}.ask p{color:#3b434c;font-size:16px;margin-bottom:16px}
+.ask .si{display:block;width:100%;background:var(--or);color:#fff;border:0;border-radius:10px;padding:15px;font:700 19px "Barlow Condensed",Arial;cursor:pointer}
+.ask .no{display:block;width:100%;background:none;border:0;color:var(--sub);padding:13px;font-weight:600;cursor:pointer;text-decoration:underline}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:var(--sub);margin:0 0 10px}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:13px;height:13px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px #aab}
+.res{display:grid;gap:18px;align-items:start}@media(min-width:900px){.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#map{position:sticky;top:16px;height:560px!important}}
+#map{height:300px;border-radius:10px;border:1px solid var(--line);z-index:0}
+.card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:10px;padding:15px 16px;margin-bottom:12px}.card.h{border-left-color:var(--bl)}.card.d{border:2px solid var(--or);border-left-width:5px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.card h3{font-size:22px;font-weight:700}.km{font:800 22px "Barlow Condensed";white-space:nowrap}
+.ad{font-size:13px;font-weight:700;color:var(--or)}.tags{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}.ok{background:#117a43;color:#fff;border-radius:5px;padding:2px 8px;font-size:13.5px;font-weight:700}
+.th{background:#e6eefb;color:var(--bl);border-radius:5px;padding:2px 8px;font-size:13.5px;font-weight:700}.tr{background:#fff1e8;color:var(--or);border-radius:5px;padding:2px 8px;font-size:13.5px;font-weight:700}
+.meta{color:var(--sub);font-size:15.5px;margin:3px 0 11px}
+.act{display:flex;flex-wrap:wrap;gap:9px}.act a{flex:1 1 130px;display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 10px;border:1.5px solid var(--ink);color:var(--ink)}.act a.w{background:#117a43;border-color:#117a43;color:#fff}.act a.t{background:var(--or);border-color:var(--or);color:#fff}.act a:hover{filter:brightness(.92)}
+.far{background:#fff1e8;border-left:4px solid var(--or);padding:11px 14px;margin-bottom:12px}.empty{background:#fff;border:1px dashed #9aa2ab;border-radius:10px;padding:18px}
+.sub2{font:800 21px "Barlow Condensed",Arial;margin:22px 0 4px}.sub2+p{color:var(--sub);font-size:15px;margin-bottom:10px}
+footer{background:#0c0f13;color:#c9ced4;padding:24px 0;font-size:15.5px}footer a{color:#ff8a2b;font-weight:600}
+.pin{background:var(--ink);color:#fff;border:3px solid #fff;border-radius:50%;width:32px!important;height:32px!important;font:800 16px/26px "Barlow Condensed";text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.45)}.pin.h{background:var(--bl)}.pin.d{background:var(--or)}.pin.a{opacity:.82;border-style:dashed}
+.yo{background:#1e6fe0;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 6px rgba(30,111,224,.25)}
+</style></head><body>
+<div class="demo" id="demo" hidden>Página de prueba: todavía no está publicada.</div>
+
+<div class="ask" id="ask" hidden role="dialog" aria-labelledby="askt"><div>
+  <h2 id="askt">📍 ¿Te mostramos los más cercanos?</h2>
+  <p>Usamos tu ubicación solo en tu celular, para calcular la distancia a cada local. No la guardamos ni la mandamos a ningún lado.</p>
+  <button class="si" id="asksi" type="button">Sí, usar mi ubicación</button>
+  <button class="no" id="askno" type="button">Prefiero elegir mi ciudad</button>
+</div></div>
+
+<header><div class="wrap"><small><a href="../" style="color:inherit;text-decoration:none">‹ El Taller por Dentro</a></small><h1>Repuestos y herramientas cerca tuyo</h1><p>Casas de repuestos para tu 147 y casas de herramientas, ordenadas por cercanía, con WhatsApp y cómo llegar.</p></div></header>
+<main class="wrap">
+<section><h2>¿Qué estás buscando?</h2>
+  <div class="chips tipos" id="tipos"></div>
+  <div class="chips" id="rubros"></div>
+</section>
+<section><h2>¿Dónde estás?</h2><div class="loc"><button id="geo" type="button">Usar mi ubicación</button><select id="ciu" aria-label="Elegir ciudad"><option value="">O elegí tu ciudad</option></select></div><p class="note" id="msg" role="status">Tu ubicación se usa solo en tu celular, para calcular la distancia. No la guardamos.</p></section>
+<section aria-live="polite"><h2 id="tit">Locales</h2>
+  <div class="leg"><span><i style="background:#d94a00"></i>Auspiciante</span><span><i style="background:#1b1f24"></i>Repuestos</span><span><i style="background:#2563c9"></i>Herramientas (no vende repuestos)</span></div>
+  <div class="res"><div><div id="list"></div><div id="online"></div></div><div id="map" aria-label="Mapa de locales"></div></div></section>
+</main>
+<footer><div class="wrap"><p>¿Tenés una casa de repuestos o de herramientas? Escribinos a <a href="https://www.instagram.com/eltallerpordentro/">@eltallerpordentro</a> para aparecer acá.</p><p style="margin-top:8px"><b>Publicidad</b> quiere decir que el local es auspiciante de la guía, y por eso sale primero. <b>Verificado</b> quiere decir que nosotros comprobamos la dirección, el teléfono y que vende para el 147. Los datos de los demás locales son los que ellos publican; "ubicación aproximada" significa que no publican la dirección y la distancia es hasta su ciudad. Consultá precio y stock directamente con cada local.</p></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="locales.js"></script>
+<script>
+const $=(i)=>document.getElementById(i); const CERCA=150; let tipo="", rub="", yo=null, map=null, layer=null; $("demo").hidden=!DEMO;
+const esc=(s)=>String(s==null?"":s).replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const km=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const fk=(d,ap)=>(ap?"~ ":"")+(d<1?"menos de 1 km":d<10?d.toFixed(1).replace(".",",")+" km":Math.round(d).toLocaleString("es-AR")+" km");
+
+// Filtros: tipo (repuestos / herramientas) y, para repuestos, el repuesto
+const TIPOS=[["","Todos",""],["repuestos","Repuestos","#1b1f24"],["herramientas","Herramientas","#2563c9"]];
+TIPOS.forEach(([k,t,c])=>{const b=document.createElement("button");b.type="button";b.innerHTML=(c?`<i style="background:${c}"></i>`:"")+t;b.setAttribute("aria-pressed",k===tipo);b.onclick=()=>{tipo=k;[...$("tipos").children].forEach((x)=>x.setAttribute("aria-pressed",x===b));$("rubros").hidden=tipo==="herramientas";if(tipo==="herramientas"){rub="";marcarRub()}draw()};$("tipos").append(b)});
+[["","Cualquier repuesto"],...Object.entries(RUBROS)].forEach(([k,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.dataset.k=k;b.onclick=()=>{rub=k;marcarRub();draw()};$("rubros").append(b)});
+function marcarRub(){[...$("rubros").children].forEach((x)=>x.setAttribute("aria-pressed",x.dataset.k===rub))} marcarRub();
+Object.keys(CIUDADES).forEach((c)=>$("ciu").append(new Option(c,c)));
+$("ciu").onchange=(e)=>{if(!e.target.value)return;yo=CIUDADES[e.target.value];$("msg").textContent="Distancias desde "+e.target.value+", en línea recta.";draw()};
+
+// Ubicación: al entrar pregunta (si ya la habían permitido, la usa directo)
+function ubicar(){if(!navigator.geolocation){$("msg").textContent="Tu navegador no permite usar la ubicación. Elegí tu ciudad de la lista.";return}$("msg").textContent="Buscando tu ubicación…";navigator.geolocation.getCurrentPosition((p)=>{yo=[p.coords.latitude,p.coords.longitude];$("ciu").value="";$("msg").textContent="Listo. Distancias en línea recta desde donde estás.";draw()},()=>{$("msg").textContent="No pudimos leer tu ubicación. Elegí tu ciudad de la lista.";$("ciu").focus()},{timeout:12000,maximumAge:300000})}
+$("geo").onclick=ubicar;
+$("asksi").onclick=()=>{$("ask").hidden=true;ubicar()};
+$("askno").onclick=()=>{$("ask").hidden=true;$("ciu").focus()};
+(async()=>{try{if(navigator.permissions){const s=await navigator.permissions.query({name:"geolocation"});if(s.state==="granted"){ubicar();return}if(s.state==="denied"){$("msg").textContent="Tenés la ubicación bloqueada para esta página: elegí tu ciudad de la lista.";return}}}catch(e){} $("ask").hidden=false;})();
+
+function botones(l,q){
+  const t=encodeURIComponent(`Hola, vengo de El Taller por Dentro. Busco ${q} para un Fiat 147. ¿Tienen?`); const b=[];
+  if(l.destacado&&l.web) b.push(`<a class="t" target="_blank" rel="noopener" href="${l.web}">Ver la tienda</a>`);
+  if(l.whatsapp) b.push(`<a class="w" target="_blank" rel="noopener" href="https://wa.me/${l.whatsapp}?text=${t}" aria-label="Consultar a ${esc(l.nombre)} por WhatsApp">WhatsApp</a>`);
+  else if(l.tel) b.push(`<a href="tel:${l.tel}" aria-label="Llamar a ${esc(l.nombre)}">Llamar</a>`);
+  else if(l.ig) b.push(`<a target="_blank" rel="noopener" href="https://www.instagram.com/${l.ig}/">Instagram</a>`);
+  else if(l.tiktok) b.push(`<a target="_blank" rel="noopener" href="https://www.tiktok.com/@${l.tiktok}">TikTok</a>`);
+  if(!l.destacado&&l.web&&!l.whatsapp) b.push(`<a target="_blank" rel="noopener" href="${l.web}">Web</a>`);
+  if(l.direccion&&!l.aprox) b.push(`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.direccion+", "+l.ciudad+", Argentina")}">Cómo llegar</a>`);
+  return b.join("");
+}
+function tarjeta(l,i,q){
+  const h=l.tipo==="herramientas";
+  const tags=[l.destacado?'<span class="ad">Publicidad</span>':"",l.verificado?'<span class="ok">✓ Verificado por El Taller</span>':"",h?`<span class="th">🔧 ${l.tambienRepuestos?"Herramientas y repuestos":"Herramientas · no vende repuestos de autos"}</span>`:"",l.aprox?'<span class="tr">Ubicación aproximada</span>':""].join("");
+  const donde=l.online?"Venta online":(l.direccion&&!l.aprox?esc(l.direccion)+", ":"")+esc(l.ciudad);
+  return `<article class="card ${h?"h":""} ${l.destacado?"d":""}">${tags?`<div class="tags">${tags}</div>`:""}<div class="top"><h3>${i?i+". ":""}${esc(l.nombre)}</h3>${yo&&l.d!=null&&!(l.destacado&&l.envios&&l.d>CERCA)?`<span class="km">${fk(l.d,l.aprox)}</span>`:""}</div><p class="meta">${donde}${l.envios?" · <b>Envía a todo el país</b>":""}<br>${esc(l.vende||(l.general?"Repuestos Fiat. Consultá si tiene lo que buscás para el 147.":""))}</p><div class="act">${botones(l,q)}</div></article>`;
+}
+function draw(){
+  const q=tipo==="herramientas"?"herramientas":rub?RUBROS[rub].toLowerCase():"repuestos";
+  const pasa=(l)=>(!tipo||l.tipo===tipo||(tipo==="repuestos"&&l.tambienRepuestos)||(tipo==="herramientas"&&l.tambienHerramientas))&&(!rub||l.tipo!=="repuestos"||l.general||(l.rubros||[]).includes(rub));
+  let L=LOCALES.filter((l)=>!l.online&&pasa(l)).map((l)=>({...l,d:yo?km(yo,[l.lat,l.lng]):null}));
+  const A=L.filter((l)=>l.destacado), N=L.filter((l)=>!l.destacado);
+  const lejos=yo&&N.length&&Math.min(...N.map((l)=>l.d))>CERCA;
+  A.sort((a,b)=>yo?a.d-b.d:0);
+  N.sort((a,b)=>yo?(lejos?(!!b.envios)-(!!a.envios):0)||a.d-b.d:a.nombre.localeCompare(b.nombre));
+  L=[...A,...N];
+  $("tit").textContent=(tipo==="herramientas"?"Herramientas: ":rub?RUBROS[rub]+": ":"")+L.length+(L.length===1?" local":" locales")+(yo?" por cercanía":"");
+  $("list").innerHTML=L.length?(lejos?`<p class="far">Todavía no tenemos un local a menos de ${CERCA} km. Después de los auspiciantes van primero los que envían a todo el país.</p>`:"")+L.map((l,i)=>tarjeta(l,i+1,q)).join(""):'<div class="empty">Todavía no tenemos un local para eso. Escribinos a @eltallerpordentro y te ayudamos a buscarlo.</div>';
+  const O=LOCALES.filter((l)=>l.online&&pasa(l));
+  $("online").innerHTML=O.length?`<h3 class="sub2">Venta online</h3><p>No publican dirección: consultales por WhatsApp o en sus redes.</p>`+O.map((l)=>tarjeta(l,0,q)).join(""):"";
+  if(!window.L||!window.L.map)return; if(!map){map=window.L.map("map",{scrollWheelZoom:false}).setView([-34.5,-61],5);window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);layer=window.L.layerGroup().addTo(map)}
+  layer.clearLayers(); const pts=[];
+  L.forEach((l,i)=>{window.L.marker([l.lat,l.lng],{icon:window.L.divIcon({className:"pin"+(l.tipo==="herramientas"?" h":"")+(l.destacado?" d":"")+(l.aprox?" a":""),html:i+1,iconSize:[32,32]}),title:l.nombre,zIndexOffset:l.destacado?1000:0}).bindPopup("<b>"+esc(l.nombre)+"</b><br>"+esc(l.ciudad)+(l.aprox?" (aprox.)":"")).addTo(layer);if(!yo||(!l.destacado&&pts.length<3))pts.push([l.lat,l.lng])});
+  if(yo){window.L.marker(yo,{icon:window.L.divIcon({className:"yo",iconSize:[20,20]}),title:"Vos"}).addTo(layer);pts.push(yo)} if(pts.length)map.fitBounds(pts,{padding:[42,42],maxZoom:13});
+}
+draw();
+</script></body></html>
